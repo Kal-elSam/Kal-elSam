@@ -1,0 +1,16 @@
+{
+  "repository": "Kal-elSam/Portafolio",
+  "base": "85373d2082ff99ccfceed204ebfb6b869471c382",
+  "files": [
+    "docs/ai/specs/public-profile-sync.spec.md",
+    "apps/devSam/src/lib/publicProfile.ts",
+    "apps/devSam/src/contents/index/publicProfileFallback.ts",
+    "apps/devSam/tests/public-profile.test.mjs",
+    "apps/devSam/src/pages/index.tsx",
+    "apps/devSam/src/components/home/HomePage.tsx",
+    "apps/devSam/src/components/home/Hero.tsx",
+    "apps/devSam/src/components/home/CareerContact.tsx",
+    "apps/devSam/src/components/home/ContributionGraph.tsx",
+    "apps/devSam/src/components/home/KairoRuntime.tsx"
+  ]
+}

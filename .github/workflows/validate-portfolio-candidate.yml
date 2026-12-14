@@ -1,0 +1,60 @@
+name: Validate portfolio integration candidate
+on:
+  push:
+    branches: [staging/portfolio-data-sync]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout candidate
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          path: candidate
+      - name: Checkout exact application base
+        uses: actions/checkout@v6
+        with:
+          repository: Kal-elSam/Portafolio
+          ref: '85373d2082ff99ccfceed204ebfb6b869471c382'
+          persist-credentials: false
+          path: portfolio
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Run test first against original source
+        shell: bash
+        run: |
+          mkdir -p portfolio/apps/devSam/tests
+          cp candidate/staging/portfolio-sync/apps/devSam/tests/public-profile.test.mjs portfolio/apps/devSam/tests/
+          cd portfolio/apps/devSam
+          if node --experimental-strip-types --test tests/public-profile.test.mjs; then
+            echo "Expected red phase before implementing the module"
+            exit 1
+          fi
+      - name: Apply candidate files
+        run: |
+          cp -R candidate/staging/portfolio-sync/apps/. portfolio/apps/
+          cp -R candidate/staging/portfolio-sync/docs/. portfolio/docs/
+      - name: Test parser, fallback and public data
+        working-directory: portfolio/apps/devSam
+        run: node --experimental-strip-types --test tests/public-profile.test.mjs
+      - name: Typecheck standalone data contract
+        working-directory: portfolio
+        run: |
+          corepack enable
+          corepack prepare pnpm@9.15.4 --activate
+          pnpm install --frozen-lockfile
+          pnpm exec prettier --write apps/devSam/src/lib/publicProfile.ts apps/devSam/src/contents/index/publicProfileFallback.ts apps/devSam/tests/public-profile.test.mjs apps/devSam/src/pages/index.tsx apps/devSam/src/components/home/{HomePage,Hero,CareerContact,ContributionGraph,KairoRuntime}.tsx docs/ai/specs/public-profile-sync.spec.md
+          pnpm --dir apps/devSam db:generate
+          pnpm --dir apps/devSam lint:types
+      - name: Lint touched files
+        working-directory: portfolio/apps/devSam
+        run: pnpm exec eslint src/lib/publicProfile.ts src/contents/index/publicProfileFallback.ts src/pages/index.tsx src/components/home/{HomePage,Hero,CareerContact,ContributionGraph,KairoRuntime}.tsx
+      - name: Build application
+        working-directory: portfolio
+        run: pnpm build
