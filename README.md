@@ -14,6 +14,14 @@ My background spans insurance operations, commercial platforms, business intelli
 
 ## Selected engineering work
 
+| | |
+| :---: | :---: |
+| [![Kairo Runtime: Multi-provider model routing; Quota-aware execution · MCP](assets/projects/kairo.svg)](showcases/kairo.md) | [![ARI: Conversation-to-action workflows; Scheduling · business integrations](assets/projects/ari.svg)](showcases/ari.md) |
+| [![Private Income Lab: Modular financial domain & data; Rust · SQLite · Axum](assets/projects/pil.svg)](showcases/pil.md) | [![Engineering portfolio: Insurance · BI · product delivery; Architecture · full-stack integration](assets/projects/portfolio.svg)](showcases/portfolio.md) |
+
+Select a card for the engineering problem, architecture and technical decisions.
+
+
 ### [Kairo Runtime](https://github.com/Kal-elSam/harness) · Open-source AI infrastructure
 
 [![CI](https://github.com/Kal-elSam/harness/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Kal-elSam/harness/actions/workflows/ci.yml)
@@ -87,6 +95,9 @@ Rust experience includes independent development. I select technologies based on
 
 ## Public engineering activity
 
+<p align="center"><img src="./assets/metrics/public-signals.svg" width="100%" alt="Public engineering signals: npm release, monthly downloads and repository activity"></p>
+
+
 [![Kairo activity](https://img.shields.io/github/last-commit/Kal-elSam/harness?style=flat-square&label=Kairo%20activity)](https://github.com/Kal-elSam/harness/commits/main/)
 [![Portfolio activity](https://img.shields.io/github/last-commit/Kal-elSam/Portafolio?style=flat-square&label=Portfolio%20activity)](https://github.com/Kal-elSam/Portafolio/commits/main/)
 
@@ -100,6 +111,12 @@ Rust experience includes independent development. I select technologies based on
 
 Source: public GitHub and npm APIs. Download counts include automated installs and are not unique users.
 <!-- PUBLIC-SIGNALS:END -->
+
+<details><summary>How this profile is maintained</summary>
+
+[Design decisions and automation](docs/profile-tooling.md) · [Refresh workflow](.github/workflows/refresh-profile.yml)
+
+</details>
 
 ## Connect
 

@@ -49,6 +49,33 @@ def render(version, downloads, repos):
         lines.append(f"| {label} — last repository push | {date(info['pushed_at'])} |")
     return "\n".join(lines) + "\n\nSource: public GitHub and npm APIs. Download counts include automated installs and are not unique users."
 
+def render_svg(version, downloads, repos):
+    # render() already validates the fields and rejects non-public repositories.
+    from xml.sax.saxutils import escape
+    items = [
+        ("NPM LATEST", version),
+        ("DOWNLOADS / LAST MONTH", f"{downloads['downloads']:,}"),
+        ("KAIRO LAST PUSH", date(repos["Kairo Runtime"]["pushed_at"])),
+        ("PORTFOLIO LAST PUSH", date(repos["Engineering portfolio"]["pushed_at"])),
+    ]
+    tiles = []
+    for i, (label, value) in enumerate(items):
+        x = 24 + i * 288
+        tiles.append(
+            f'<rect x="{x}" y="70" width="276" height="100" rx="10" fill="#182a40" stroke="#354a61"/>'
+            f'<text x="{x+16}" y="96" fill="#9db8d3" font-size="13" font-weight="bold">{escape(label)}</text>'
+            f'<text x="{x+16}" y="142" fill="#f0f5fb" font-size="30" font-weight="bold">{escape(value)}</text>'
+        )
+    window = date(downloads["start"]) + " to " + date(downloads["end"])
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-labelledby="title">'
+        '<title id="title">Public engineering signals</title><rect width="1200" height="220" rx="16" fill="#101c2c"/>'
+        '<g font-family="Arial, sans-serif"><text x="24" y="43" fill="#79d5e5" font-size="23" font-weight="bold">Public engineering signals</text>'
+        + "".join(tiles) +
+        f'<text x="24" y="199" fill="#c3d4e6" font-size="15">npm reporting window: {escape(window)} · downloads include automated installs</text>'
+        '</g></svg>\n'
+    )
+
 def replace_section(source, block):
     if source.count(START) != 1 or source.count(END) != 1:
         raise ValueError("Expected exactly one managed section")
@@ -70,6 +97,10 @@ def self_test():
         pass
     else:
         raise AssertionError("Private metadata was accepted")
+    import xml.etree.ElementTree as ET
+    test_repos = {"Kairo Runtime": repos["Kairo Runtime"], "Engineering portfolio": repos["Kairo Runtime"]}
+    svg = render_svg("1.2.3", {"downloads": 0, "start": "2026-01-01", "end": "2026-01-31"}, test_repos)
+    assert ET.fromstring(svg).tag.endswith("svg") and "1.2.3" in svg
     print("Profile generator self-test passed.")
 
 def main():
@@ -84,6 +115,11 @@ def main():
     downloads = get(DOWNLOADS)
     repos = {name: get(url) for name, url in REPOS.items()}
     block = render(version, downloads, repos)
+    svg = render_svg(version, downloads, repos)
+    asset = ROOT / "assets" / "metrics" / "public-signals.svg"
+    asset.parent.mkdir(parents=True, exist_ok=True)
+    if not asset.exists() or asset.read_text(encoding="utf-8") != svg:
+        asset.write_text(svg, encoding="utf-8")
     readme = ROOT / "README.md"
     source = readme.read_text(encoding="utf-8")
     updated = replace_section(source, block)
