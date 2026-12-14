@@ -36,7 +36,7 @@ function date(value: unknown): string {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     throw new Error('Invalid ISO date');
   }
-  const parsed = new Date(value + 'T00:00:00Z');
+  const parsed = new Date(`${value}T00:00:00Z`);
   if (!Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== value) {
     throw new Error('Invalid calendar date');
   }
@@ -59,8 +59,8 @@ export function parsePublicCalendar(input: unknown): ContributionSnapshot {
     throw new Error('Incomplete contribution calendar');
   }
   const readOn = date(raw.read_on);
-  const days = raw.days.map((input: unknown) => {
-    const day = record(input);
+  const days = raw.days.map((entry: unknown) => {
+    const day = record(entry);
     const level = nonnegative(day.level);
     if (level > 4) throw new Error('Invalid contribution level');
     // The UI displays an exact total. Reject incomplete counts rather than

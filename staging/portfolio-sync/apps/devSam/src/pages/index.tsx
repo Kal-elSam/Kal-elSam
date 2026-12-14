@@ -2,14 +2,14 @@ import HomePage from '@/components/home/HomePage';
 import Head from '@/components/meta/Head';
 import { displayA, monoA } from '@/components/prototype/fonts-a';
 
-import { getBaseUrl } from '@/helpers/url';
 import { PUBLIC_PROFILE_FALLBACK } from '@/contents/index/publicProfileFallback';
+import { getBaseUrl } from '@/helpers/url';
 import { loadPublicProfile } from '@/lib/publicProfile';
 
 import type { GetStaticProps } from 'next';
-import type { PublicProfile } from '@/lib/publicProfile';
-
 import type { ReactElement } from 'react';
+
+import type { PublicProfile } from '@/lib/publicProfile';
 
 type IndexProps = { publicProfile: PublicProfile };
 
