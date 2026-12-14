@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "projects": [
+    {
+      "id": "kairo",
+      "title": "Kairo Runtime",
+      "category": "AI infrastructure",
+      "summary": "Multi-provider model routing, quota-aware execution and MCP integration.",
+      "alt": "Kairo Runtime: Multi-provider model routing; Quota-aware execution · MCP",
+      "visibility": "open-source",
+      "technologies": [
+        "Node.js",
+        "MCP",
+        "AI model routing",
+        "GitHub Actions"
+      ],
+      "showcase": "showcases/kairo.md",
+      "image": "assets/projects/kairo.svg",
+      "repository": "https://github.com/Kal-elSam/harness",
+      "package": "https://www.npmjs.com/package/@kal-elsam/kairo-runtime",
+      "evidence": "public-source"
+    },
+    {
+      "id": "ari",
+      "title": "ARI",
+      "category": "Applied AI",
+      "summary": "Conversation-to-action workflows, scheduling and business integrations.",
+      "alt": "ARI: Conversation-to-action workflows; Scheduling · business integrations",
+      "visibility": "private-source",
+      "technologies": [
+        "Node.js",
+        "Express",
+        "Next.js",
+        "PostgreSQL",
+        "WhatsApp Cloud API",
+        "Google Calendar",
+        "Docker",
+        "Vitest"
+      ],
+      "showcase": "showcases/ari.md",
+      "image": "assets/projects/ari.svg",
+      "repository": null,
+      "package": null,
+      "evidence": "curated-description"
+    },
+    {
+      "id": "pil",
+      "title": "Private Income Lab",
+      "category": "Financial software",
+      "summary": "Modular financial domain, persistence and data-oriented CLI engineering.",
+      "alt": "Private Income Lab: Modular financial domain & data; Rust · SQLite · Axum",
+      "visibility": "private-source",
+      "technologies": [
+        "Rust",
+        "SQLite",
+        "SQLx",
+        "Tokio",
+        "Axum"
+      ],
+      "showcase": "showcases/pil.md",
+      "image": "assets/projects/pil.svg",
+      "repository": null,
+      "package": null,
+      "evidence": "curated-description"
+    },
+    {
+      "id": "portfolio",
+      "title": "Engineering portfolio",
+      "category": "Enterprise systems",
+      "summary": "Insurance operations, business intelligence, product delivery and systems integration.",
+      "alt": "Engineering portfolio: Insurance · BI · product delivery; Architecture · full-stack integration",
+      "visibility": "public-portfolio",
+      "technologies": [
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Flutter",
+        "Firebase",
+        "Power BI"
+      ],
+      "showcase": "showcases/portfolio.md",
+      "image": "assets/projects/portfolio.svg",
+      "repository": "https://github.com/Kal-elSam/Portafolio",
+      "package": null,
+      "evidence": "public-case-studies"
+    }
+  ]
+}

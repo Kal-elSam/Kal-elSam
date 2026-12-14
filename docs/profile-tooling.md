@@ -33,3 +33,5 @@ The profile uses a small allowlist of public sources and generated assets. It do
 - A read-only validation workflow tests both generators, checks relative links and SVG safety, and verifies the public data contracts on pushes and pull requests.
 
 - [Engineering quality evidence](engineering-quality.md) links to dated public checks and records the boundaries of private-project descriptions. Historical test counts are not generated or extrapolated from activity.
+
+- The selected project gallery is generated offline from `data/projects.json`. Edit the curated catalog, run `python3 scripts/render_projects.py`, and commit both the catalog and README. Existing validation rejects a stale gallery or unapproved repository links. Private projects remain manually curated.

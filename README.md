@@ -14,10 +14,12 @@ My background spans insurance operations, commercial platforms, business intelli
 
 ## Selected engineering work
 
+<!-- PROJECTS:START -->
 | | |
 | :---: | :---: |
 | <a href="showcases/kairo.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/kairo.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/kairo-light.svg"><img src="assets/projects/kairo.svg" alt="Kairo Runtime: Multi-provider model routing; Quota-aware execution · MCP" width="100%"></picture></a> | <a href="showcases/ari.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/ari.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/ari-light.svg"><img src="assets/projects/ari.svg" alt="ARI: Conversation-to-action workflows; Scheduling · business integrations" width="100%"></picture></a> |
 | <a href="showcases/pil.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/pil.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/pil-light.svg"><img src="assets/projects/pil.svg" alt="Private Income Lab: Modular financial domain &amp; data; Rust · SQLite · Axum" width="100%"></picture></a> | <a href="showcases/portfolio.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/portfolio.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/portfolio-light.svg"><img src="assets/projects/portfolio.svg" alt="Engineering portfolio: Insurance · BI · product delivery; Architecture · full-stack integration" width="100%"></picture></a> |
+<!-- PROJECTS:END -->
 
 Select a card for the engineering problem, architecture and technical decisions.
 

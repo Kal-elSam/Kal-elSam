@@ -3,6 +3,8 @@
 import datetime as dt
 import json
 import re
+import subprocess
+import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -91,7 +93,8 @@ def main():
     links = validate_links()
     svg = validate_svg()
     validate_data()
-    print(f"Validated {links} local references, {svg} SVG files and 2 versioned public data contracts.")
+    subprocess.run([sys.executable, str(ROOT / "scripts/render_projects.py"), "--check"], check=True)
+    print(f"Validated {links} local references, {svg} SVG files and 3 versioned public data contracts.")
 
 if __name__ == "__main__":
     main()
