@@ -1,4 +1,4 @@
-<p align="center"><img src="./assets/engineering-banner.svg" width="100%" alt="Samuel Gomez Serrano — Senior Software Engineer, Applied AI and Forward Deployed Engineering"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/engineering-banner.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/engineering-banner-light.svg"><img src="./assets/engineering-banner.svg" alt="Samuel Gomez Serrano — Senior Software Engineer, Applied AI and Forward Deployed Engineering" width="100%"></picture></p>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/samuel-gomez-serrano/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white"></a>
@@ -16,8 +16,8 @@ My background spans insurance operations, commercial platforms, business intelli
 
 | | |
 | :---: | :---: |
-| [![Kairo Runtime: Multi-provider model routing; Quota-aware execution · MCP](assets/projects/kairo.svg)](showcases/kairo.md) | [![ARI: Conversation-to-action workflows; Scheduling · business integrations](assets/projects/ari.svg)](showcases/ari.md) |
-| [![Private Income Lab: Modular financial domain & data; Rust · SQLite · Axum](assets/projects/pil.svg)](showcases/pil.md) | [![Engineering portfolio: Insurance · BI · product delivery; Architecture · full-stack integration](assets/projects/portfolio.svg)](showcases/portfolio.md) |
+| <a href="showcases/kairo.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/kairo.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/kairo-light.svg"><img src="assets/projects/kairo.svg" alt="Kairo Runtime: Multi-provider model routing; Quota-aware execution · MCP" width="100%"></picture></a> | <a href="showcases/ari.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/ari.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/ari-light.svg"><img src="assets/projects/ari.svg" alt="ARI: Conversation-to-action workflows; Scheduling · business integrations" width="100%"></picture></a> |
+| <a href="showcases/pil.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/pil.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/pil-light.svg"><img src="assets/projects/pil.svg" alt="Private Income Lab: Modular financial domain &amp; data; Rust · SQLite · Axum" width="100%"></picture></a> | <a href="showcases/portfolio.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projects/portfolio.svg"><source media="(prefers-color-scheme: light)" srcset="assets/projects/portfolio-light.svg"><img src="assets/projects/portfolio.svg" alt="Engineering portfolio: Insurance · BI · product delivery; Architecture · full-stack integration" width="100%"></picture></a> |
 
 Select a card for the engineering problem, architecture and technical decisions.
 
@@ -95,11 +95,15 @@ Rust experience includes independent development. I select technologies based on
 
 ## Public engineering activity
 
-<p align="center"><img src="./assets/metrics/public-signals.svg" width="100%" alt="Public engineering signals: npm release, monthly downloads and repository activity"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/public-signals.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/metrics/public-signals-light.svg"><img src="./assets/metrics/public-signals.svg" alt="Public engineering signals: npm release, monthly downloads and repository activity" width="100%"></picture></p>
 
 
 [![Kairo activity](https://img.shields.io/github/last-commit/Kal-elSam/harness?style=flat-square&label=Kairo%20activity)](https://github.com/Kal-elSam/harness/commits/main/)
 [![Portfolio activity](https://img.shields.io/github/last-commit/Kal-elSam/Portafolio?style=flat-square&label=Portfolio%20activity)](https://github.com/Kal-elSam/Portafolio/commits/main/)
+
+<a href="https://github.com/Kal-elSam"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/contributions.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/metrics/contributions-light.svg"><img src="./assets/metrics/contributions.svg" alt="GitHub contribution calendar — dated public-profile snapshot" width="100%"></picture></a>
+
+Contribution counts reflect GitHub's visible calendar, not code quality, hours worked or unique commits. The graph is dated and links to the original profile.
 
 <!-- PUBLIC-SIGNALS:START -->
 | Public signal | Latest available evidence |
@@ -114,7 +118,7 @@ Source: public GitHub and npm APIs. Download counts include automated installs a
 
 <details><summary>How this profile is maintained</summary>
 
-[Design decisions and automation](docs/profile-tooling.md) · [Refresh workflow](.github/workflows/refresh-profile.yml)
+[Design decisions and automation](docs/profile-tooling.md) · [Refresh workflow](.github/workflows/refresh-profile.yml) · [Contribution calendar workflow](.github/workflows/refresh-contributions.yml) · [Public data contract](docs/public-data.md)
 
 </details>
 

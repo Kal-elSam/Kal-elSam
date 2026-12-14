@@ -1,0 +1,41 @@
+name: Refresh visible GitHub contributions
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 12 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-contributions.yml'
+      - 'scripts/refresh_contributions.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-profile-contributions
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Test calendar parser and renderer
+        run: python3 scripts/refresh_contributions.py --self-test
+      - name: Fetch anonymous public calendar
+        run: python3 scripts/refresh_contributions.py
+      - name: Publish calendar only if changed
+        shell: bash
+        run: |
+          git add -- data/contributions.json assets/metrics/contributions.svg assets/metrics/contributions-light.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(profile): refresh visible contribution calendar"
+          git pull --rebase origin main
+          git push origin HEAD:main

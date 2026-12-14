@@ -23,3 +23,9 @@ The profile uses a small allowlist of public sources and generated assets. It do
 - Project cards are locally stored SVG files, intentionally curated rather than automatically importing private metadata.
 - The profile generator uses Python's standard library, validates data and preserves the rest of the README.
 - Private projects are represented by sanitized, high-level summaries. Never copy private files, credentials or customer data into this repository.
+
+## Theme and activity
+
+- Native picture elements choose locally stored light and dark SVG variants. No browser extension is required.
+- A separate weekly workflow refreshes the anonymously visible GitHub calendar. It fails closed on invalid or stale data and preserves the prior dated snapshot.
+- The profile publishes versioned JSON for reuse by the website; see [public data contract](public-data.md).

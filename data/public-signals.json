@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "npm": {
+    "package": "@kal-elsam/kairo-runtime",
+    "latest": "0.36.0",
+    "downloads": 441,
+    "start": "2026-11-14",
+    "end": "2026-12-13"
+  },
+  "repositories": {
+    "Kairo Runtime": {
+      "last_push": "2026-12-09"
+    },
+    "Engineering portfolio": {
+      "last_push": "2026-12-14"
+    }
+  }
+}

@@ -54,6 +54,11 @@ def render(version, downloads, repos):
         lines.append(f"| {label} — last repository push | {date(info['pushed_at'])} |")
     return "\n".join(lines) + "\n\nSource: public GitHub and npm APIs. Download counts include automated installs and are not unique users."
 
+LIGHT_COLORS = {"#101c2c":"#f8fafc","#182a40":"#e8eef5","#354a61":"#c3cfdd","#f0f5fb":"#172b44","#79d5e5":"#176677","#9db8d3":"#435d76","#c3d4e6":"#34485e"}
+
+def light_svg(svg):
+    return re.sub(r"#[0-9a-fA-F]{6}\b", lambda m: LIGHT_COLORS.get(m[0].lower(), m[0]), svg)
+
 def render_svg(version, downloads, repos):
     # render() already validates the fields and rejects non-public repositories.
     from xml.sax.saxutils import escape
@@ -106,6 +111,7 @@ def self_test():
     test_repos = {"Kairo Runtime": repos["Kairo Runtime"], "Engineering portfolio": repos["Kairo Runtime"]}
     svg = render_svg("1.2.3", {"downloads": 0, "start": "2026-01-01", "end": "2026-01-31"}, test_repos)
     assert ET.fromstring(svg).tag.endswith("svg") and "1.2.3" in svg
+    assert ET.fromstring(light_svg(svg)).tag.endswith("svg") and "#f8fafc" in light_svg(svg)
     print("Profile generator self-test passed.")
 
 def main():
@@ -121,10 +127,21 @@ def main():
     repos = {name: get(url) for name, url in REPOS.items()}
     block = render(version, downloads, repos)
     svg = render_svg(version, downloads, repos)
-    asset = ROOT / "assets" / "metrics" / "public-signals.svg"
-    asset.parent.mkdir(parents=True, exist_ok=True)
-    if not asset.exists() or asset.read_text(encoding="utf-8") != svg:
-        asset.write_text(svg, encoding="utf-8")
+    signals = {
+        "schema_version": 1,
+        "npm": {"package": "@kal-elsam/kairo-runtime", "latest": version,
+                "downloads": downloads["downloads"], "start": date(downloads["start"]), "end": date(downloads["end"])},
+        "repositories": {name: {"last_push": date(info["pushed_at"])} for name, info in repos.items()},
+    }
+    for relative, value in {
+        "assets/metrics/public-signals.svg": svg,
+        "assets/metrics/public-signals-light.svg": light_svg(svg),
+        "data/public-signals.json": json.dumps(signals, indent=2, ensure_ascii=False) + "\n",
+    }.items():
+        asset = ROOT / relative
+        asset.parent.mkdir(parents=True, exist_ok=True)
+        if not asset.exists() or asset.read_text(encoding="utf-8") != value:
+            asset.write_text(value, encoding="utf-8")
     readme = ROOT / "README.md"
     source = readme.read_text(encoding="utf-8")
     updated = replace_section(source, block)
