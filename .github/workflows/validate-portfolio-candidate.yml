@@ -8,7 +8,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Checkout candidate
         uses: actions/checkout@v6
@@ -43,13 +43,13 @@ jobs:
       - name: Test parser, fallback and public data
         working-directory: portfolio/apps/devSam
         run: node --experimental-strip-types --test tests/public-profile.test.mjs
-      - name: Typecheck standalone data contract
+      - name: Install, format and typecheck
         working-directory: portfolio
         run: |
           corepack enable
           corepack prepare pnpm@9.15.4 --activate
           pnpm install --frozen-lockfile
-          pnpm exec prettier --write apps/devSam/src/lib/publicProfile.ts apps/devSam/src/contents/index/publicProfileFallback.ts apps/devSam/tests/public-profile.test.mjs apps/devSam/src/pages/index.tsx apps/devSam/src/components/home/{HomePage,Hero,CareerContact,ContributionGraph,KairoRuntime}.tsx docs/ai/specs/public-profile-sync.spec.md
+          pnpm exec prettier --write apps/devSam/src/lib/publicProfile.ts apps/devSam/src/contents/index/publicProfileFallback.ts apps/devSam/tests/public-profile.test.mjs apps/devSam/tests/public-profile.browser.mjs apps/devSam/src/pages/index.tsx apps/devSam/src/components/home/{HomePage,Hero,CareerContact,ContributionGraph,KairoRuntime}.tsx docs/ai/specs/public-profile-sync.spec.md
           pnpm --dir apps/devSam db:generate
           pnpm --dir apps/devSam lint:types
       - name: Lint touched files
@@ -58,3 +58,49 @@ jobs:
       - name: Build application
         working-directory: portfolio
         run: pnpm build
+
+      - name: Verify rendered production homepage in Chromium
+        working-directory: portfolio/apps/devSam
+        shell: bash
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm start -p 3100 > "$RUNNER_TEMP/portfolio-server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:3100/ > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3100/ > /dev/null
+          SCREENSHOT_DIR="$RUNNER_TEMP/profile-screenshots" node tests/public-profile.browser.mjs
+      - name: Save screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-browser-screenshots
+          path: ${{ runner.temp }}/profile-screenshots
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Capture exact formatted candidate for review
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+          import { createHash } from 'node:crypto';
+          const manifest = JSON.parse(readFileSync('candidate/staging/portfolio-sync/manifest.json', 'utf8'));
+          const files = manifest.files.map(path => {
+            const content = readFileSync('portfolio/' + path, 'utf8');
+            return { path, content, sha256: createHash('sha256').update(content).digest('hex') };
+          });
+          const bundle = JSON.stringify({ base: manifest.base, files });
+          mkdirSync(process.env.RUNNER_TEMP + '/validated-candidate', { recursive: true });
+          writeFileSync(process.env.RUNNER_TEMP + '/validated-candidate/files.json', bundle);
+          const chunks = bundle.match(/[\s\S]{1,1800}/g);
+          chunks.forEach((chunk, i) => console.log('VALIDATED_PUBLIC_CANDIDATE ' + JSON.stringify({ i, n: chunks.length, chunk })));
+          NODE
+      - name: Upload exact formatted candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: validated-portfolio-candidate
+          path: ${{ runner.temp }}/validated-candidate/files.json
+          retention-days: 7

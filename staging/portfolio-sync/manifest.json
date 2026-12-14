@@ -11,6 +11,7 @@
     "apps/devSam/src/components/home/Hero.tsx",
     "apps/devSam/src/components/home/CareerContact.tsx",
     "apps/devSam/src/components/home/ContributionGraph.tsx",
-    "apps/devSam/src/components/home/KairoRuntime.tsx"
+    "apps/devSam/src/components/home/KairoRuntime.tsx",
+    "apps/devSam/tests/public-profile.browser.mjs"
   ]
 }

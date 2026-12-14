@@ -21,3 +21,7 @@ Use the versioned public data from Kal-elSam/Kal-elSam for the existing portfoli
 
 ## Risk
 ISR is best-effort on the hosting platform. The GitHub calendar source is not a stable API; the profile pipeline preserves its last valid snapshot. No user-facing claim of live data is made.
+
+## Browser verification
+
+Use the already declared Playwright dependency in an isolated production build. Verify both viewport sizes, identical totals, dated npm evidence and graph bounds. Capture screenshots for review. No production credentials, new package dependencies or deployment changes.
