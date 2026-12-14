@@ -91,7 +91,14 @@ Rust experience includes independent development. I select technologies based on
 [![Portfolio activity](https://img.shields.io/github/last-commit/Kal-elSam/Portafolio?style=flat-square&label=Portfolio%20activity)](https://github.com/Kal-elSam/Portafolio/commits/main/)
 
 <!-- PUBLIC-SIGNALS:START -->
-Public release and repository indicators are available through the badges and links above.
+| Public signal | Latest available evidence |
+| --- | --- |
+| Kairo Runtime — npm stable tag | `0.36.0` |
+| npm downloads | 441 (2026-11-14 to 2026-12-13) |
+| Kairo Runtime — last repository push | 2026-12-09 |
+| Engineering portfolio — last repository push | 2026-12-14 |
+
+Source: public GitHub and npm APIs. Download counts include automated installs and are not unique users.
 <!-- PUBLIC-SIGNALS:END -->
 
 ## Connect
