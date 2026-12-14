@@ -28,6 +28,15 @@ Conceptual component diagram; implementation details are intentionally omitted.
 - Integrate external messaging and calendar services rather than rebuilding them.
 - Support local development with Docker Compose and automated API and dashboard testing commands.
 
+## Engineering verification scope
+
+- Conversation lifecycle: explicit conversation states and persisted context.
+- Booking interactions: deterministic handling of confirmations, cancellations and rescheduling alongside AI-assisted conversation.
+- Human handoff: application-level handling of requests for human assistance.
+- Verification: Vitest commands for API and dashboard code; test coverage and end-to-end delivery status are not asserted here.
+
+These are high-level implementation descriptions. The private codebase is not presented as independently reproducible public software, and no production reliability or customer outcome is claimed.
+
 ## Technology and evidence
 
 Node.js, Express, Next.js, PostgreSQL, Docker, WhatsApp Cloud API, Google Calendar OAuth and Vitest. LangGraph is declared as an API dependency; this is not a claim of production graph orchestration. The repository contains application modules, integration code and test configuration. No customer data, credentials, deployment topology, source code or unverified business metrics are published.

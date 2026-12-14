@@ -31,3 +31,5 @@ The profile uses a small allowlist of public sources and generated assets. It do
 - The profile publishes versioned JSON for reuse by the website; see [public data contract](public-data.md).
 
 - A read-only validation workflow tests both generators, checks relative links and SVG safety, and verifies the public data contracts on pushes and pull requests.
+
+- [Engineering quality evidence](engineering-quality.md) links to dated public checks and records the boundaries of private-project descriptions. Historical test counts are not generated or extrapolated from activity.

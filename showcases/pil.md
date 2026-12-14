@@ -29,6 +29,12 @@ Conceptual view of module responsibilities, not a deployment or security topolog
 - Use Rust workspace boundaries to make responsibilities explicit.
 - Keep a CI workflow and dependency/security-check configuration in the project.
 
+## Engineering verification scope
+
+The project separates Rust formatting, static analysis and workspace tests from dashboard lint, type checking, tests and build. It also configures dependency-advisory checks, license/source policy and secret scanning in CI.
+
+These controls describe the engineering process, not a security certification or a claim that every check is currently green. Private audit outcomes and financial records are not published.
+
 ## Technology and evidence
 
 Rust, Cargo workspaces, SQLite, SQLx, Tokio and Axum. The source contains six workspace crates, manifests and CI configuration. The showcase does not publish personal financial data, source code, secrets, account details or claims of investment performance.

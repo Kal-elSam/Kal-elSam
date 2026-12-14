@@ -93,6 +93,15 @@ SQL Server · Express · REST · GraphQL · OAuth 2.0 · Jest · Vitest · Playw
 
 Rust experience includes independent development. I select technologies based on engineering requirements rather than restricting solutions to a single stack.
 
+## Engineering quality
+
+[![Kairo CI](https://github.com/Kal-elSam/harness/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Kal-elSam/harness/actions/workflows/ci.yml)
+[![Profile validation](https://github.com/Kal-elSam/Kal-elSam/actions/workflows/validate-profile.yml/badge.svg?branch=main)](https://github.com/Kal-elSam/Kal-elSam/actions/workflows/validate-profile.yml)
+
+I document architecture, verification and delivery decisions with clear distinctions between public evidence, private implementations and illustrative examples.
+
+[Engineering quality and delivery evidence](docs/engineering-quality.md)
+
 ## Public engineering activity
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/metrics/public-signals.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/metrics/public-signals-light.svg"><img src="./assets/metrics/public-signals.svg" alt="Public engineering signals: npm release, monthly downloads and repository activity" width="100%"></picture></p>

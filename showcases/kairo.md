@@ -29,6 +29,21 @@ flowchart LR
 - Preserve existing configuration through previews, managed changes and backups.
 - Expose operational evidence through CLI and MCP integrations.
 
+## Delivery and verification
+
+The CI workflow tests Node.js 22 and 24 on main, installs from the locked dependency graph, runs the automated suite and smoke checks, and inspects package contents before release.
+
+| Check | Dated public evidence |
+| --- | --- |
+| Node.js 22 and 24 CI matrix | Both jobs successful on 2026-12-09 |
+| Node.js 22 automated test report | 9,761 passed; 0 failed; additional tests were skipped or reported separately |
+| Smoke and package checks | Successful in the same CI run |
+| Release supply chain | Tagged publication workflow configured for npm Trusted Publishing (OIDC) |
+
+[Inspect the actual CI run](https://github.com/Kal-elSam/harness/actions/runs/48414682919) · [CI workflow](https://github.com/Kal-elSam/harness/blob/main/.github/workflows/ci.yml) · [Publish workflow](https://github.com/Kal-elSam/harness/blob/main/.github/workflows/publish.yml)
+
+The counts describe one historical run, not a live counter, benchmark or a guarantee that every future commit passes. Use the repository's CI badge for current status.
+
 ## Evidence
 
 The public repository contains the package manifest, source, automated tests, CI workflows, changelog and release documentation. [CI runs](https://github.com/Kal-elSam/harness/actions/workflows/ci.yml) and [npm](https://www.npmjs.com/package/@kal-elsam/kairo-runtime) are independently accessible. Adoption, cost savings and service-level outcomes are not claimed without measurements.
