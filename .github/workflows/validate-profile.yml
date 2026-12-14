@@ -1,0 +1,25 @@
+name: Validate engineering profile
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test public signals generator
+        run: python3 scripts/refresh_profile.py --self-test
+      - name: Test contribution calendar
+        run: python3 scripts/refresh_contributions.py --self-test
+      - name: Validate local references, SVGs and public data contracts
+        run: python3 scripts/validate_profile.py

@@ -29,3 +29,5 @@ The profile uses a small allowlist of public sources and generated assets. It do
 - Native picture elements choose locally stored light and dark SVG variants. No browser extension is required.
 - A separate weekly workflow refreshes the anonymously visible GitHub calendar. It fails closed on invalid or stale data and preserves the prior dated snapshot.
 - The profile publishes versioned JSON for reuse by the website; see [public data contract](public-data.md).
+
+- A read-only validation workflow tests both generators, checks relative links and SVG safety, and verifies the public data contracts on pushes and pull requests.

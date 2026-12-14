@@ -118,7 +118,7 @@ Source: public GitHub and npm APIs. Download counts include automated installs a
 
 <details><summary>How this profile is maintained</summary>
 
-[Design decisions and automation](docs/profile-tooling.md) · [Refresh workflow](.github/workflows/refresh-profile.yml) · [Contribution calendar workflow](.github/workflows/refresh-contributions.yml) · [Public data contract](docs/public-data.md)
+[Design decisions and automation](docs/profile-tooling.md) · [Refresh workflow](.github/workflows/refresh-profile.yml) · [Contribution calendar workflow](.github/workflows/refresh-contributions.yml) · [Public data contract](docs/public-data.md) · [Profile validation](.github/workflows/validate-profile.yml)
 
 </details>
 
