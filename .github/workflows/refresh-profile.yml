@@ -31,6 +31,8 @@ jobs:
         run: python3 scripts/refresh_profile.py --self-test
 
       - name: Fetch public metadata
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/refresh_profile.py
 
       - name: Publish only changed public signals

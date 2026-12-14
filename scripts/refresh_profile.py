@@ -3,6 +3,7 @@
 import argparse
 import datetime as dt
 import json
+import os
 import re
 import urllib.request
 from pathlib import Path
@@ -22,6 +23,10 @@ def get(url):
         "User-Agent": "Kal-elSam-public-profile",
         "Accept": "application/json",
     })
+    # Scope the ephemeral workflow token to the two approved GitHub URLs.
+    token = os.environ.get("GITHUB_TOKEN")
+    if url in REPOS.values() and token:
+        request.add_unredirected_header("Authorization", "Bearer " + token)
     with urllib.request.urlopen(request, timeout=20) as response:
         return json.load(response)
 
