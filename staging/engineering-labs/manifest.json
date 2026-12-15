@@ -1,0 +1,15 @@
+{
+  "repository": "Kal-elSam/Portafolio",
+  "base": "85373d2082ff99ccfceed204ebfb6b869471c382",
+  "files": [
+    "docs/ai/specs/engineering-labs.spec.md",
+    "apps/devSam/src/lib/engineeringLabs.ts",
+    "apps/devSam/src/components/labs/EngineeringLabs.tsx",
+    "apps/devSam/src/components/labs/engineeringLabs.module.css",
+    "apps/devSam/src/pages/work/engineering-labs.tsx",
+    "apps/devSam/tests/engineering-labs.test.mjs",
+    "apps/devSam/tests/engineering-labs.browser.mjs",
+    "apps/devSam/src/components/case/KairoCase.tsx",
+    "apps/devSam/src/components/case/AriCase.tsx"
+  ]
+}

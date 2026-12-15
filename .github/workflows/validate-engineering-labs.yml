@@ -1,0 +1,96 @@
+name: Validate engineering labs candidate
+on:
+  push:
+    branches: [staging/engineering-labs]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          path: candidate
+      - uses: actions/checkout@v6
+        with:
+          repository: Kal-elSam/Portafolio
+          ref: '85373d2082ff99ccfceed204ebfb6b869471c382'
+          persist-credentials: false
+          path: portfolio
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Red phase before implementing domain module
+        run: |
+          mkdir -p portfolio/apps/devSam/tests
+          cp candidate/staging/engineering-labs/apps/devSam/tests/engineering-labs.test.mjs portfolio/apps/devSam/tests/
+          cd portfolio/apps/devSam
+          if node --experimental-strip-types --test tests/engineering-labs.test.mjs; then exit 1; fi
+      - name: Apply candidate
+        run: |
+          cp -R candidate/staging/engineering-labs/apps/. portfolio/apps/
+          cp -R candidate/staging/engineering-labs/docs/. portfolio/docs/
+      - name: Run unit tests
+        working-directory: portfolio/apps/devSam
+        run: node --experimental-strip-types --test tests/engineering-labs.test.mjs
+      - name: Install, format and typecheck
+        working-directory: portfolio
+        run: |
+          corepack enable
+          corepack prepare pnpm@9.15.4 --activate
+          pnpm install --frozen-lockfile
+          pnpm exec prettier --write apps/devSam/src/lib/engineeringLabs.ts apps/devSam/src/components/labs/* apps/devSam/src/components/case/{KairoCase,AriCase}.tsx apps/devSam/src/pages/work/engineering-labs.tsx apps/devSam/tests/engineering-labs.*.mjs docs/ai/specs/engineering-labs.spec.md
+          pnpm --dir apps/devSam db:generate
+          pnpm --dir apps/devSam lint:types
+      - name: Lint touched source
+        working-directory: portfolio/apps/devSam
+        run: pnpm exec eslint src/lib/engineeringLabs.ts src/components/labs/EngineeringLabs.tsx src/components/case/{KairoCase,AriCase}.tsx src/pages/work/engineering-labs.tsx
+      - name: Build monorepo
+        working-directory: portfolio
+        run: pnpm build
+      - name: Test interactive labs in Chromium
+        working-directory: portfolio/apps/devSam
+        shell: bash
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm start -p 3100 > "$RUNNER_TEMP/lab-server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:3100/work/engineering-labs > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3100/work/engineering-labs > /dev/null
+          SCREENSHOT_DIR="$RUNNER_TEMP/lab-screenshots" node tests/engineering-labs.browser.mjs
+      - name: Save browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: engineering-lab-screenshots
+          path: ${{ runner.temp }}/lab-screenshots
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Capture exact validated files
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+          import { createHash } from 'node:crypto';
+          const manifest = JSON.parse(readFileSync('candidate/staging/engineering-labs/manifest.json','utf8'));
+          const files = manifest.files.map(path => {
+            const content = readFileSync('portfolio/' + path,'utf8');
+            return {path,content,sha256:createHash('sha256').update(content).digest('hex')};
+          });
+          const bundle = JSON.stringify({base:manifest.base,files});
+          mkdirSync(process.env.RUNNER_TEMP + '/validated-labs',{recursive:true});
+          writeFileSync(process.env.RUNNER_TEMP + '/validated-labs/files.json',bundle);
+          const chunks = bundle.match(/[\s\S]{1,1800}/g);
+          chunks.forEach((chunk,i)=>console.log('VALIDATED_LABS_CANDIDATE '+JSON.stringify({i,n:chunks.length,chunk})));
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validated-engineering-labs
+          path: ${{ runner.temp }}/validated-labs/files.json
+          retention-days: 7
