@@ -1,0 +1,94 @@
+name: Validate combined portfolio changes
+on:
+  push:
+    branches: [staging/portfolio-combined]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          path: candidate
+      - uses: actions/checkout@v6
+        with:
+          repository: Kal-elSam/Portafolio
+          ref: '85373d2082ff99ccfceed204ebfb6b869471c382'
+          fetch-depth: 0
+          persist-credentials: false
+          path: portfolio
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Combine exact reviewed candidates without committing
+        working-directory: portfolio
+        shell: bash
+        run: |
+          git fetch --no-tags origin 'ed049275249ff0e09cc25d744263f8e5dc0cebc5' 'a76a4ad27349e63e580a6837e6ad52627baffcdf'
+          git diff --binary '85373d2082ff99ccfceed204ebfb6b869471c382' 'ed049275249ff0e09cc25d744263f8e5dc0cebc5' | git apply --index
+          git diff --binary '85373d2082ff99ccfceed204ebfb6b869471c382' 'a76a4ad27349e63e580a6837e6ad52627baffcdf' | git apply --index
+          git diff --cached --check
+          git diff --cached --name-only
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { execFileSync } from 'node:child_process';
+          import { readFileSync } from 'node:fs';
+          const m = JSON.parse(readFileSync('../candidate/staging/portfolio-combined/manifest.json','utf8'));
+          const actual = execFileSync('git',['diff','--cached','--name-only'],{encoding:'utf8'}).trim().split('\n').sort();
+          assert.deepEqual(actual,m.files.sort());
+          console.log('Exact combined scope: '+actual.length+' files');
+          NODE
+      - name: Run all candidate unit tests
+        working-directory: portfolio/apps/devSam
+        run: node --experimental-strip-types --test tests/public-profile.test.mjs tests/engineering-labs.test.mjs
+      - name: Install locked dependencies and typecheck
+        working-directory: portfolio
+        run: |
+          corepack enable
+          corepack prepare pnpm@9.15.4 --activate
+          pnpm install --frozen-lockfile
+          pnpm --dir apps/devSam db:generate
+          pnpm --dir apps/devSam lint:types
+      - name: Lint and format check changed source
+        working-directory: portfolio
+        shell: bash
+        run: |
+          mapfile -t files < <(git diff --cached --name-only)
+          pnpm exec prettier --check "${files[@]}"
+          cd apps/devSam
+          mapfile -t source < <(git diff --cached --name-only --relative | grep -E '^src/.*\.tsx?$')
+          pnpm exec eslint "${source[@]}"
+      - name: Build combined monorepo
+        working-directory: portfolio
+        run: pnpm build
+      - name: Verify both features in production build
+        working-directory: portfolio/apps/devSam
+        shell: bash
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm start -p 3100 > "$RUNNER_TEMP/combined-server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:3100/ > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3100/ > /dev/null
+          SCREENSHOT_DIR="$RUNNER_TEMP/combined-screenshots/profile" node tests/public-profile.browser.mjs
+          SCREENSHOT_DIR="$RUNNER_TEMP/combined-screenshots/labs" node tests/engineering-labs.browser.mjs
+      - name: Verify source was not rewritten
+        working-directory: portfolio
+        shell: bash
+        run: git diff --exit-code -- apps/devSam/src apps/devSam/tests docs/ai/specs
+      - name: Save browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: combined-portfolio-screenshots
+          path: ${{ runner.temp }}/combined-screenshots
+          if-no-files-found: ignore
+          retention-days: 7
