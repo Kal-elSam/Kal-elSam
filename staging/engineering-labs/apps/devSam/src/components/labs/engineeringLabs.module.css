@@ -15,3 +15,5 @@
 .buttons { display: flex; flex-wrap: wrap; gap: .5rem; }
 .check { display: flex; align-items: center; gap: .6rem; }
 .check input { accent-color: var(--accent); width: 1.2rem; height: 1.2rem; flex: none; }
+
+.field { display: grid; gap: .5rem; }

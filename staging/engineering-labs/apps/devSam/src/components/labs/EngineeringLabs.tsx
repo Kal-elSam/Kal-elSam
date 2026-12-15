@@ -5,7 +5,7 @@ import CaseShell from '@/components/case/CaseShell';
 
 import { initialBooking, reconcileLedger, routePair, transitionBooking } from '@/lib/engineeringLabs';
 
-import type { Candidate, BookingEvent } from '@/lib/engineeringLabs';
+import type { BookingEvent, Candidate } from '@/lib/engineeringLabs';
 
 import shared from '@/components/case/case.module.css';
 
@@ -34,12 +34,12 @@ function RoutingLab() {
   const result = routePair(candidates);
   return (
     <div className={styles.lab}>
-      <label htmlFor="routing-scenario">Quota scenario</label>
+      <label htmlFor="routing-scenario" className={styles.field}>Quota scenario
       <select id="routing-scenario" value={scenario} onChange={(event) => setScenario(event.target.value)}>
         <option value="normal">Known capacity</option>
         <option value="limited">Provider B exhausted</option>
         <option value="unknown">Reviewer capacity unknown</option>
-      </select>
+      </select></label>
       <div className={styles.grid}>
         {candidates.map((c) => (
           <article className={styles.tile} key={c.id}>
@@ -72,7 +72,7 @@ function BookingLab() {
   }
   return (
     <div className={styles.lab}>
-      <label className={styles.check}><input type="checkbox" checked={available} onChange={(event) => setAvailable(event.target.checked)} /> Synthetic slot available</label>
+      <label className={styles.check} htmlFor="booking-available"><input id="booking-available" type="checkbox" checked={available} onChange={(event) => setAvailable(event.target.checked)} /> Synthetic slot available</label>
       <div className={styles.buttons}>
         <button type="button" onClick={() => act('qualify')}>Qualify inquiry</button>
         <button type="button" onClick={() => act('offer')}>Offer slot</button>
@@ -104,7 +104,7 @@ function LedgerLab() {
   const totals = reconcileLedger(100000, entries);
   return (
     <div className={styles.lab}>
-      <label className={styles.check}><input type="checkbox" checked={extra} onChange={(event) => setExtra(event.target.checked)} /> Include synthetic extra expense ($250.50)</label>
+      <label className={styles.check} htmlFor="ledger-extra"><input id="ledger-extra" type="checkbox" checked={extra} onChange={(event) => setExtra(event.target.checked)} /> Include synthetic extra expense ($250.50)</label>
       <dl className={styles.grid}>
         {([['Opening', totals.opening], ['Income', totals.income], ['Expenses', totals.expenses], ['Closing', totals.closing]] as const).map(([label, value]) => (
           <div className={styles.tile} key={label}><dt>{label}</dt><dd className={shared.mono}>{money(value)}</dd></div>
