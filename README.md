@@ -120,7 +120,7 @@ Contribution counts reflect GitHub's visible calendar, not code quality, hours w
 | Public signal | Latest available evidence |
 | --- | --- |
 | Kairo Runtime — npm stable tag | `0.36.0` |
-| npm downloads | 929 (2026-11-21 to 2026-12-20) |
+| npm downloads | 992 (2026-11-28 to 2026-12-27) |
 | Kairo Runtime — last repository push | 2026-12-15 |
 | Engineering portfolio — last repository push | 2026-12-15 |
 
